@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="780" viewBox="0 0 380 780" role="img" aria-labelledby="t d">
+<title id="t">System architecture</title><desc id="d">Students and counsellors use a React SPA. It independently accesses Firebase Authentication, Cloud Firestore, the Express AI proxy, and WebRTC. Express calls Gemini. Firestore provides signaling for peer connections.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3.5 L0,7Z" fill="#557187"/></marker></defs>
+<rect width="380" height="780" rx="18" fill="#FFFFFF" stroke="#D6E2E8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="190" y="30" text-anchor="middle" font-size="20" fill="#143B42" font-weight="700">System architecture</text>
+<text x="190" y="51" text-anchor="middle" font-size="13" fill="#52707D" font-weight="400">Client + managed data + AI proxy</text>
+<rect x="28" y="67" width="324" height="63" rx="12" fill="#F1F5F9" stroke="#7891A8" stroke-width="1.5"/>
+<text x="190.0" y="92" text-anchor="middle" font-size="18" fill="#263D50" font-weight="700">Students &amp; counsellors</text>
+<text x="190.0" y="113" text-anchor="middle" font-size="15" fill="#263D50" font-weight="400">Browser / mobile web</text>
+<path d="M190 130 V149" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="28" y="154" width="324" height="90" rx="12" fill="#E5F5F0" stroke="#287C6D" stroke-width="1.5"/>
+<text x="190.0" y="179" text-anchor="middle" font-size="18" fill="#103D36" font-weight="700">React + TypeScript SPA</text>
+<text x="190.0" y="200" text-anchor="middle" font-size="15" fill="#103D36" font-weight="400">Student and counsellor views</text>
+<text x="190.0" y="219" text-anchor="middle" font-size="15" fill="#103D36" font-weight="400">Firebase SDK · fetch · WebRTC</text>
+<path d="M190 244 V261 H25 V712" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25 313 H55" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M25 399 H55" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M25 491 H55" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M25 676 H55" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="59" y="280" width="293" height="70" rx="12" fill="#E8F1FF" stroke="#4679B4" stroke-width="1.5"/>
+<text x="205.5" y="305" text-anchor="middle" font-size="18" fill="#183B65" font-weight="700">Firebase Authentication</text>
+<text x="205.5" y="326" text-anchor="middle" font-size="15" fill="#183B65" font-weight="400">Identity + email verification</text>
+<rect x="59" y="366" width="293" height="76" rx="12" fill="#E8F1FF" stroke="#4679B4" stroke-width="1.5"/>
+<text x="205.5" y="391" text-anchor="middle" font-size="18" fill="#183B65" font-weight="700">Cloud Firestore</text>
+<text x="205.5" y="412" text-anchor="middle" font-size="15" fill="#183B65" font-weight="400">Profiles, sessions, bookings,</text>
+<text x="205.5" y="431" text-anchor="middle" font-size="15" fill="#183B65" font-weight="400">messages, forum &amp; signaling</text>
+<rect x="59" y="458" width="293" height="73" rx="12" fill="#F1EBFC" stroke="#8266BC" stroke-width="1.5"/>
+<text x="205.5" y="483" text-anchor="middle" font-size="18" fill="#473070" font-weight="700">Express API proxy</text>
+<text x="205.5" y="504" text-anchor="middle" font-size="15" fill="#473070" font-weight="400">Validation, limits, crisis routing</text>
+<path d="M205 531 V548" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="59" y="553" width="293" height="63" rx="12" fill="#F1EBFC" stroke="#8266BC" stroke-width="1.5"/>
+<text x="205.5" y="578" text-anchor="middle" font-size="18" fill="#473070" font-weight="700">Google Gemini</text>
+<text x="205.5" y="599" text-anchor="middle" font-size="15" fill="#473070" font-weight="400">AI support response</text>
+<rect x="59" y="643" width="293" height="70" rx="12" fill="#E5F5F0" stroke="#287C6D" stroke-width="1.5"/>
+<text x="205.5" y="668" text-anchor="middle" font-size="18" fill="#103D36" font-weight="700">WebRTC</text>
+<text x="205.5" y="689" text-anchor="middle" font-size="15" fill="#103D36" font-weight="400">Peer-to-peer audio / video</text>
+<text x="190" y="742" text-anchor="middle" font-size="13" fill="#52707D" font-weight="400">Firestore exchanges signaling metadata;</text>
+<text x="190" y="759" text-anchor="middle" font-size="13" fill="#52707D" font-weight="400">the AI proxy and media path are separate.</text>
+</g></svg>
