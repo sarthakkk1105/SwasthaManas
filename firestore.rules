@@ -1,0 +1,166 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isCounsellor() {
+      return isSignedIn() && (getUserRole() == 'counsellor' || getUserRole() == 'admin');
+    }
+
+    function isValidText(value, maxLen) {
+      return value is string && value.size() > 0 && value.size() <= maxLen;
+    }
+
+    // Users collection: strict privilege-escalation protection
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isCounsellor();
+
+      // Clients may only self-register as "student"
+      allow create: if isOwner(userId)
+        && request.resource.data.role == 'student'
+        && request.resource.data.uid == userId;
+
+      // Users cannot change their own role
+      allow update: if isOwner(userId)
+        && request.resource.data.role == resource.data.role;
+
+      allow delete: if false;
+
+      // Private AI chatbot history per user
+      match /chats/{chatId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && request.resource.data.sender in ['user', 'bot']
+          && isValidText(request.resource.data.text, 4000);
+        allow update, delete: if false;
+      }
+    }
+
+    // Assessment sessions (PHQ-9 / GAD-7 / GHQ-12)
+    match /sessions/{sessionId} {
+      allow read: if isOwner(resource.data.userId) || isCounsellor();
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.score is number;
+      allow update, delete: if false;
+    }
+
+    // Confidential booking slots
+    match /booking_slot/{bookingId} {
+      allow read: if isOwner(resource.data.userId) || isCounsellor();
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && isValidText(request.resource.data.email, 254)
+        && isValidText(request.resource.data.phone, 25);
+      allow update: if isCounsellor()
+        && request.resource.data.status in ['pending', 'confirmed', 'completed', 'cancelled', 'rescheduled'];
+      allow delete: if isOwner(resource.data.userId) || isCounsellor();
+    }
+
+    // Direct messages scoped to conversation participants
+    match /messages/{conversationId}/chat/{messageId} {
+      allow read: if isSignedIn()
+        && (conversationId.matches('.*' + request.auth.uid + '.*') || isCounsellor());
+      allow create: if isSignedIn()
+        && request.resource.data.senderId == request.auth.uid
+        && isValidText(request.resource.data.text, 2000)
+        && (conversationId.matches('.*' + request.auth.uid + '.*') || isCounsellor());
+      allow update, delete: if false;
+    }
+
+    // Legacy booking-linked messages scoped by ownerId
+    match /messages/{messageId} {
+      allow read: if isOwner(resource.data.ownerId) || isCounsellor();
+      allow create: if isSignedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidText(request.resource.data.text, 2000);
+      allow update, delete: if false;
+    }
+
+    // WebRTC call signaling rooms
+    match /calls/{callId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isSignedIn();
+      allow delete: if isOwner(resource.data.ownerId) || isCounsellor();
+
+      match /offerCandidates/{candidateId} {
+        allow read, create: if isSignedIn();
+        allow update, delete: if false;
+      }
+
+      match /answerCandidates/{candidateId} {
+        allow read, create: if isSignedIn();
+        allow update, delete: if false;
+      }
+    }
+
+    // Peer support forum
+    match /forumPosts/{postId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.authorId == request.auth.uid
+        && isValidText(request.resource.data.title, 180)
+        && isValidText(request.resource.data.content, 4000)
+        && request.resource.data.likes == 0
+        && request.resource.data.replies == 0;
+      allow update: if isSignedIn();
+      allow delete: if isOwner(resource.data.authorId) || isCounsellor();
+
+      match /likes/{userId} {
+        allow read: if isSignedIn();
+        allow create: if isOwner(userId);
+        allow update, delete: if false;
+      }
+
+      match /replies/{replyId} {
+        allow read: if true;
+        allow create: if isSignedIn()
+          && request.resource.data.authorId == request.auth.uid
+          && isValidText(request.resource.data.content, 2000);
+        allow delete: if isOwner(resource.data.authorId) || isCounsellor();
+        allow update: if false;
+      }
+    }
+
+    // Counsellor / Doctor onboarding requests (invite-verified, pending admin role grant)
+    match /counsellor_requests/{userId} {
+      allow read: if isOwner(userId) || isCounsellor();
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.status == 'pending'
+        && isValidText(request.resource.data.fullName, 120)
+        && isValidText(request.resource.data.licenseId, 80);
+      allow update: if isCounsellor()
+        && request.resource.data.status in ['pending', 'approved', 'rejected'];
+      allow delete: if false;
+    }
+
+    // Contact form submissions: write-only for public, read only by counsellors/admins
+    match /contact_messages/{messageId} {
+      allow create: if isValidText(request.resource.data.name, 120)
+        && isValidText(request.resource.data.email, 254)
+        && isValidText(request.resource.data.subject, 200)
+        && isValidText(request.resource.data.message, 4000);
+      allow read, update, delete: if isCounsellor();
+    }
+
+    // Deny everything else by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
