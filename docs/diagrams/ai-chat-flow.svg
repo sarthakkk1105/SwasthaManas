@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="627" viewBox="0 0 380 627" role="img" aria-labelledby="t d">
+<title id="t">AI companion request flow</title><desc id="d">A chat message travels from the React client through POST /api/chat, which validates input, rate limits requests and checks crisis language. A crisis response bypasses Gemini; otherwise the validated conversation is sent to Gemini. Both replies return to the client.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3.5 L0,7Z" fill="#557187"/></marker></defs>
+<rect width="380" height="627" rx="18" fill="#FFFFFF" stroke="#D6E2E8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="190" y="30" text-anchor="middle" font-size="20" fill="#143B42" font-weight="700">AI companion flow</text>
+<text x="190" y="51" text-anchor="middle" font-size="13" fill="#52707D" font-weight="400">Server-side key · guarded requests</text>
+<rect x="24" y="68" width="332" height="62" rx="12" fill="#E5F5F0" stroke="#287C6D" stroke-width="1.5"/>
+<text x="190.0" y="93" text-anchor="middle" font-size="18" fill="#103D36" font-weight="700">Chat interface</text>
+<text x="190.0" y="114" text-anchor="middle" font-size="15" fill="#103D36" font-weight="400">Message + recent history</text>
+<path d="M190 130 V149" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="24" y="154" width="332" height="65" rx="12" fill="#F1EBFC" stroke="#8266BC" stroke-width="1.5"/>
+<text x="190.0" y="179" text-anchor="middle" font-size="18" fill="#473070" font-weight="700">POST /api/chat</text>
+<text x="190.0" y="200" text-anchor="middle" font-size="15" fill="#473070" font-weight="400">Express API proxy</text>
+<path d="M190 219 V237" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="24" y="242" width="332" height="70" rx="12" fill="#F1F5F9" stroke="#7891A8" stroke-width="1.5"/>
+<text x="190.0" y="267" text-anchor="middle" font-size="18" fill="#263D50" font-weight="700">Request safeguards</text>
+<text x="190.0" y="288" text-anchor="middle" font-size="15" fill="#263D50" font-weight="400">Rate limit · input validation</text>
+<path d="M190 312 V331" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="62" y="336" width="256" height="51" rx="12" fill="#FFF2DB" stroke="#B77923" stroke-width="1.5"/>
+<text x="190.0" y="367.5" text-anchor="middle" font-size="17" fill="#674511" font-weight="700">Crisis language check</text>
+<path d="M190 387 V405 H101 V425" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M190 387 V405 H279 V425" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="57" y="419" text-anchor="middle" font-size="13" fill="#78501E" font-weight="700">Detected</text>
+<text x="230" y="419" text-anchor="middle" font-size="13" fill="#473070" font-weight="700">Not detected</text>
+<rect x="15" y="432" width="170" height="76" rx="12" fill="#FFF2DB" stroke="#B77923" stroke-width="1.5"/>
+<text x="100.0" y="457" text-anchor="middle" font-size="16" fill="#674511" font-weight="700">Support reply</text>
+<text x="100.0" y="478" text-anchor="middle" font-size="14" fill="#674511" font-weight="400">Crisis resources</text>
+<text x="100.0" y="497" text-anchor="middle" font-size="14" fill="#674511" font-weight="400">No model call</text>
+<rect x="195" y="432" width="170" height="76" rx="12" fill="#F1EBFC" stroke="#8266BC" stroke-width="1.5"/>
+<text x="280.0" y="457" text-anchor="middle" font-size="16" fill="#473070" font-weight="700">Gemini API</text>
+<text x="280.0" y="478" text-anchor="middle" font-size="14" fill="#473070" font-weight="400">Model response</text>
+<text x="280.0" y="497" text-anchor="middle" font-size="14" fill="#473070" font-weight="400">Server-only key</text>
+<path d="M100 508 V525 H190 V549" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M280 508 V525 H190" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="552" width="332" height="57" rx="12" fill="#E5F5F0" stroke="#287C6D" stroke-width="1.5"/>
+<text x="190.0" y="586.5" text-anchor="middle" font-size="17" fill="#103D36" font-weight="700">Return reply to browser</text>
+</g></svg>

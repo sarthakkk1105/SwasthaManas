@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="675" viewBox="0 0 380 675" role="img" aria-labelledby="t d">
+<title id="t">Booking and consultation workflow</title><desc id="d">An authenticated student submits a validated booking; Firestore stores a pending record. A counsellor listens for bookings and changes status. Student and counsellor can create or join the consultation room using its ID; Firestore exchanges SDP and ICE candidates while WebRTC carries media peer-to-peer.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3.5 L0,7Z" fill="#557187"/></marker></defs>
+<rect width="380" height="675" rx="18" fill="#FFFFFF" stroke="#D6E2E8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="190" y="30" text-anchor="middle" font-size="20" fill="#143B42" font-weight="700">Booking &amp; consultation</text>
+<text x="190" y="51" text-anchor="middle" font-size="13" fill="#52707D" font-weight="400">From request to WebRTC room</text>
+<rect x="24" y="68" width="332" height="65" rx="12" fill="#E5F5F0" stroke="#287C6D" stroke-width="1.5"/>
+<text x="190.0" y="93" text-anchor="middle" font-size="18" fill="#103D36" font-weight="700">Student</text>
+<text x="190.0" y="114" text-anchor="middle" font-size="15" fill="#103D36" font-weight="400">Select date, time and service</text>
+<path d="M190 133 V152" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="24" y="155" width="332" height="65" rx="12" fill="#F1F5F9" stroke="#7891A8" stroke-width="1.5"/>
+<text x="190.0" y="180" text-anchor="middle" font-size="18" fill="#263D50" font-weight="700">Booking form</text>
+<text x="190.0" y="201" text-anchor="middle" font-size="15" fill="#263D50" font-weight="400">Login + field validation</text>
+<path d="M190 220 V239" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="24" y="242" width="332" height="65" rx="12" fill="#E8F1FF" stroke="#4679B4" stroke-width="1.5"/>
+<text x="190.0" y="267" text-anchor="middle" font-size="18" fill="#183B65" font-weight="700">Cloud Firestore</text>
+<text x="190.0" y="288" text-anchor="middle" font-size="15" fill="#183B65" font-weight="400">booking_slot · pending</text>
+<path d="M190 307 V326" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="24" y="329" width="332" height="65" rx="12" fill="#F1EBFC" stroke="#8266BC" stroke-width="1.5"/>
+<text x="190.0" y="354" text-anchor="middle" font-size="18" fill="#473070" font-weight="700">Counsellor portal</text>
+<text x="190.0" y="375" text-anchor="middle" font-size="15" fill="#473070" font-weight="400">Live listener · update status</text>
+<path d="M190 394 V413" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="24" y="416" width="332" height="65" rx="12" fill="#E5F5F0" stroke="#287C6D" stroke-width="1.5"/>
+<text x="190.0" y="441" text-anchor="middle" font-size="18" fill="#103D36" font-weight="700">Create / join room</text>
+<text x="190.0" y="462" text-anchor="middle" font-size="15" fill="#103D36" font-weight="400">Shared room ID</text>
+<path d="M190 481 V500" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="24" y="503" width="332" height="65" rx="12" fill="#E8F1FF" stroke="#4679B4" stroke-width="1.5"/>
+<text x="190.0" y="528" text-anchor="middle" font-size="18" fill="#183B65" font-weight="700">Firestore signaling</text>
+<text x="190.0" y="549" text-anchor="middle" font-size="15" fill="#183B65" font-weight="400">SDP offer / answer · ICE</text>
+<path d="M190 568 V587" fill="none" stroke="#557187" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="24" y="590" width="332" height="65" rx="12" fill="#E5F5F0" stroke="#287C6D" stroke-width="1.5"/>
+<text x="190.0" y="615" text-anchor="middle" font-size="18" fill="#103D36" font-weight="700">WebRTC media</text>
+<text x="190.0" y="636" text-anchor="middle" font-size="15" fill="#103D36" font-weight="400">Student ↔ counsellor</text>
+</g></svg>
